@@ -125,7 +125,7 @@ const Projects = () => {
           </div>
 
           {/* Search Input */}
-          <div style={{ position: "relative", minWidth: "260px", maxWidth: "340px", width: "100%" }}>
+          <div style={{ position: "relative", flex: "1 1 240px", maxWidth: "340px", width: "100%" }}>
             <Search
               size={18}
               color="var(--text-muted)"
@@ -157,11 +157,8 @@ const Projects = () => {
         {/* Projects Grid */}
         {filteredProjects.length > 0 ? (
           <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(330px, 1fr))",
-              gap: "28px",
-            }}
+            className="card-grid"
+            style={{ gap: "28px" }}
           >
             {filteredProjects.map((project) => (
               <ProjectCard

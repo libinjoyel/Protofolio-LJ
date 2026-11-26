@@ -27,7 +27,7 @@ const Footer = ({ profile }) => {
             </p>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-end" }}>
+          <div className="footer-actions">
             <div className="footer-socials">
               <a
                 href={profile?.github || "https://github.com"}
@@ -80,7 +80,7 @@ const Footer = ({ profile }) => {
           <div>
             © {new Date().getFullYear()} {profile?.name || "Libin Joyel"}. Built with React 19, TypeScript & Node.js.
           </div>
-          <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
+          <div className="footer-links-row">
             <Link to="/" style={{ color: "var(--text-muted)", textDecoration: "none" }}>
               Home
             </Link>

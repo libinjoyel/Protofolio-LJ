@@ -121,20 +121,14 @@ const Home = () => {
             ========================================================================== */}
         <section
           id="hero"
+          className="hero-section"
           style={{
             padding: "36px 24px 56px",
             maxWidth: "1240px",
             margin: "0 auto",
           }}
         >
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: "48px",
-              alignItems: "center",
-            }}
-          >
+          <div className="hero-grid">
             {/* Left Column: Intro */}
             <div>
               {/* Availability Badge */}
@@ -148,7 +142,7 @@ const Home = () => {
               {/* Main Headline */}
               <h1
                 style={{
-                  fontSize: "clamp(2.4rem, 5vw, 3.8rem)",
+                  fontSize: "clamp(1.9rem, 5vw, 3.8rem)",
                   lineHeight: 1.15,
                   letterSpacing: "-1px",
                   marginBottom: "20px",
@@ -226,11 +220,10 @@ const Home = () => {
             </div>
 
             {/* Right Column: 3D-styled Showcase Card */}
-            <div style={{ display: "flex", justifyContent: "center" }}>
+            <div className="hero-showcase-col" style={{ display: "flex", justifyContent: "center" }}>
               <div
-                className="glass-panel"
+                className="glass-panel hero-showcase-card"
                 style={{
-                  padding: "36px 30px",
                   maxWidth: "420px",
                   width: "100%",
                   position: "relative",
@@ -239,10 +232,8 @@ const Home = () => {
               >
                 {/* Floating Tech Chips */}
                 <div
+                  className="hero-floating-chip"
                   style={{
-                    position: "absolute",
-                    top: "-14px",
-                    right: "-14px",
                     background: "rgba(13, 18, 31, 0.9)",
                     backdropFilter: "blur(10px)",
                     border: "1px solid var(--primary)",
@@ -330,7 +321,7 @@ const Home = () => {
         {/* ==========================================================================
             FEATURED PROJECTS SECTION
             ========================================================================== */}
-        <section id="projects" style={{ padding: "70px 24px", maxWidth: "1240px", margin: "0 auto" }}>
+        <section id="projects" className="mobile-section-pad" style={{ padding: "70px 24px", maxWidth: "1240px", margin: "0 auto" }}>
           <div
             style={{
               display: "flex",
@@ -358,11 +349,8 @@ const Home = () => {
           </div>
 
           <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: "28px",
-            }}
+            className="card-grid"
+            style={{ gap: "28px" }}
           >
             {displayProjects.map((project) => (
               <ProjectCard
@@ -377,7 +365,7 @@ const Home = () => {
         {/* ==========================================================================
             SKILLS & CAPABILITIES SECTION
             ========================================================================== */}
-        <section id="skills" style={{ padding: "70px 24px", maxWidth: "1240px", margin: "0 auto" }}>
+        <section id="skills" className="mobile-section-pad" style={{ padding: "70px 24px", maxWidth: "1240px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "48px" }}>
             <div className="badge" style={{ background: "rgba(6, 182, 212, 0.12)", color: "#67e8f9", marginBottom: "10px" }}>
               <span>Technical Expertise</span>
@@ -389,11 +377,8 @@ const Home = () => {
           </div>
 
           <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: "28px",
-            }}
+            className="card-grid"
+            style={{ gap: "28px" }}
           >
             {skills.map((category, idx) => (
               <div key={idx} className="glass-panel" style={{ padding: "28px" }}>
@@ -462,9 +447,9 @@ const Home = () => {
         {/* ==========================================================================
             CONTACT SECTION (Public Form for Visitors / Messages Inbox for Admin)
             ========================================================================== */}
-        <section id="contact" style={{ padding: "80px 24px", maxWidth: "900px", margin: "0 auto" }}>
+        <section id="contact" className="mobile-section-pad" style={{ padding: "80px 24px", maxWidth: "900px", margin: "0 auto" }}>
           {isAdmin ? (
-            <div className="glass-panel" style={{ padding: "36px" }}>
+            <div className="glass-panel contact-form-panel">
               <div
                 style={{
                   display: "flex",
@@ -553,7 +538,7 @@ const Home = () => {
               )}
             </div>
           ) : (
-            <div className="glass-panel" style={{ padding: "44px 36px" }}>
+            <div className="glass-panel contact-card-panel">
               <div style={{ textAlign: "center", marginBottom: "36px" }}>
                 <div className="badge" style={{ background: "rgba(16, 185, 129, 0.12)", color: "#34d399", marginBottom: "10px" }}>
                   <span>Get In Touch</span>
@@ -567,7 +552,7 @@ const Home = () => {
               </div>
 
               <form onSubmit={handleContactSubmit}>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "18px", marginBottom: "18px" }}>
+                <div className="form-grid-2" style={{ marginBottom: "18px" }}>
                   <div>
                     <label htmlFor="contact-name">Your Name</label>
                     <input

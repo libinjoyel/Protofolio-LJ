@@ -155,9 +155,9 @@ const Navbar = ({ onScrollToSection, profile }) => {
 
           {isAdmin && (
             <>
-              <Link to="/edit" className="btn btn-secondary" style={{ padding: "8px 16px", fontSize: "0.85rem" }}>
+              <Link to="/edit" className="btn btn-secondary" style={{ padding: "8px 14px", fontSize: "0.85rem" }}>
                 <Edit3 size={15} />
-                <span>Admin / Edit</span>
+                <span className="navbar-admin-label">Admin / Edit</span>
               </Link>
               <button
                 type="button"
@@ -170,7 +170,7 @@ const Navbar = ({ onScrollToSection, profile }) => {
                 style={{ padding: "8px 12px", fontSize: "0.85rem" }}
               >
                 <LogOut size={15} />
-                <span>Logout</span>
+                <span className="navbar-admin-label">Logout</span>
               </button>
             </>
           )}
@@ -178,7 +178,7 @@ const Navbar = ({ onScrollToSection, profile }) => {
           {/* Mobile menu trigger */}
           <button
             className="ghost"
-            style={{ padding: "8px", display: "none" }}
+            style={{ padding: "8px" }}
             id="mobile-nav-toggle"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation"

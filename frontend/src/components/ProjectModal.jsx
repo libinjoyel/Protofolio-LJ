@@ -80,7 +80,7 @@ const ProjectModal = ({ project, onClose }) => {
         )}
 
         {/* Actions */}
-        <div style={{ display: "flex", gap: "12px", paddingTop: "12px", borderTop: "1px solid var(--card-border)" }}>
+        <div className="modal-actions">
           {project.liveUrl && (
             <a
               href={project.liveUrl}

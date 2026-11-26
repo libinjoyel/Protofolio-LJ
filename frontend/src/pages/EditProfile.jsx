@@ -425,7 +425,7 @@ const EditProfile = () => {
 
         {/* Tab Navigation */}
         <div
-          className="glass-panel"
+          className="glass-panel cms-tabs"
           style={{
             padding: "8px",
             display: "flex",
@@ -734,9 +734,9 @@ const EditProfile = () => {
             ========================================================================== */}
         {activeTab === "projects" && (
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "24px" }}>
               <h2 style={{ fontSize: "1.4rem", margin: 0 }}>Project Showcase Directory</h2>
-              <button className="primary" onClick={openNewProjectModal}>
+              <button className="primary" onClick={openNewProjectModal} style={{ whiteSpace: "nowrap" }}>
                 <Plus size={16} />
                 <span>Create New Project</span>
               </button>
@@ -746,30 +746,23 @@ const EditProfile = () => {
               {projects.map((proj) => (
                 <div
                   key={proj.id}
-                  className="glass-panel"
-                  style={{
-                    padding: "20px 24px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    flexWrap: "wrap",
-                    gap: "18px",
-                  }}
+                  className="glass-panel cms-project-row"
+                  style={{ padding: "20px 24px" }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+                  <div className="cms-project-info">
                     <img
                       src={proj.image}
                       alt={proj.title}
-                      style={{ width: "80px", height: "60px", objectFit: "cover", borderRadius: "8px" }}
+                      className="cms-project-thumb"
                     />
-                    <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "6px" }}>
                         <h3 style={{ fontSize: "1.1rem", margin: 0 }}>{proj.title}</h3>
-                        <span className="badge" style={{ background: "rgba(6, 182, 212, 0.15)", color: "#67e8f9", fontSize: "0.74rem" }}>
+                        <span className="badge" style={{ background: "rgba(6, 182, 212, 0.15)", color: "#67e8f9", fontSize: "0.74rem", whiteSpace: "nowrap" }}>
                           {proj.category}
                         </span>
                         {proj.featured && (
-                          <span className="badge" style={{ background: "rgba(244, 63, 94, 0.2)", color: "#fda4af", fontSize: "0.74rem" }}>
+                          <span className="badge" style={{ background: "rgba(244, 63, 94, 0.2)", color: "#fda4af", fontSize: "0.74rem", whiteSpace: "nowrap" }}>
                             Featured
                           </span>
                         )}
@@ -780,7 +773,7 @@ const EditProfile = () => {
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", gap: "8px" }}>
+                  <div className="cms-project-actions">
                     <button
                       className="secondary"
                       style={{ padding: "8px 14px", fontSize: "0.85rem" }}
@@ -1007,7 +1000,7 @@ const EditProfile = () => {
                 />
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "16px" }}>
+              <div className="form-grid-2" style={{ marginBottom: "16px" }}>
                 <div>
                   <label>Category</label>
                   <select
@@ -1130,7 +1123,7 @@ const EditProfile = () => {
                 />
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "24px" }}>
+              <div className="form-grid-2" style={{ marginBottom: "24px" }}>
                 <div>
                   <label>Live URL</label>
                   <input
