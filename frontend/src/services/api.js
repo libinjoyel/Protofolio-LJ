@@ -1,9 +1,11 @@
 const rawApiUrl = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
-const API_BASE = rawApiUrl
+export const API_BASE = rawApiUrl
   ? rawApiUrl.endsWith("/api")
     ? rawApiUrl
     : `${rawApiUrl}/api`
   : "/api";
+const isLocalApi =
+  !rawApiUrl || rawApiUrl.includes("localhost") || rawApiUrl.includes("127.0.0.1");
 const ADMIN_TOKEN_KEY = "admin_token";
 export const ADMIN_AUTH_EVENT = "admin-auth-change";
 
@@ -47,9 +49,9 @@ function getErrorMessage(res, data, fallback) {
   }
   if (data && data.error) return data.error;
   if (res.status >= 500) {
-    return rawApiUrl
-      ? "Server error. Please try again shortly."
-      : "Cannot reach backend server (port 5000). Start it with: npm run dev:backend";
+    return isLocalApi
+      ? "Cannot reach backend server (port 5000). Start it with: npm run dev:backend"
+      : "Server error. Please try again shortly.";
   }
   return fallback;
 }
