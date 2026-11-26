@@ -1,0 +1,25 @@
+{
+  "name": "fullstack-portfolio",
+  "version": "1.0.0",
+  "description": "Next-Level Developer Portfolio & CMS built with React 19, TypeScript, and Node.js Express",
+  "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build:backend": "npm run build --prefix backend",
+    "build:frontend": "npm run build --prefix frontend",
+    "build": "npm run build:backend && npm run build:frontend"
+  },
+  "keywords": [
+    "portfolio",
+    "react",
+    "typescript",
+    "nodejs",
+    "glassmorphism"
+  ],
+  "author": "Libin Joyel",
+  "license": "ISC",
+  "dependencies": {
+    "@neon/config": "^1.14.7",
+    "@neon/env": "^2.1.10"
+  }
+}
